@@ -1,40 +1,21 @@
-SCRIBO - speak, it will write
+# SCRIBO — голосовые заметки
 
+Диктовка, редактирование и перевод в одном окне. Есть лёгкая браузерная версия и режим с локальным Whisper.
 
+![Окно редактора SCRIBO](https://raw.githubusercontent.com/RodionZyablick/Portfolio/d405fec6ef1eb071b099e851b90faf6e62621162/docs/media/scribo.png)
 
-FAST (any system, no installation)
+## Быстрый старт
 
-  Open index.html by double clicking. Works: editor, translation, AI (Gemini key), tables, conversation.
+- **Без установки:** открой [`scribo/index.html`](scribo/index.html) в Chrome или Edge. Доступ к микрофону и набор поддерживаемых движков зависят от браузера. В настройках можно выбрать другой движок, если браузерное распознавание недоступно.
+- **Windows, локальный Whisper:** запусти [`scribo/start.bat`](scribo/start.bat).
+- **macOS / Linux:** из корня репозитория выполни `bash scribo/start.command` на macOS или `sh scribo/start.sh` на Linux.
 
-  Speech: Chrome/Edge - built-in; Opera GX, Firefox, Safari - menu ☰ → More → Speech engine → “Whisper in the browser.”
+Для локального режима нужен Python 3. При первом запуске потребуются интернет и место для зависимостей и модели. После загрузки распознавание через локальный Whisper может работать без сети. Это не относится к облачному переводу, ИИ и браузерным движкам, использующим сеть.
 
+## Настройка и хранение
 
+- Локальную модель можно задать через `WHISPER_MODEL` (`tiny`, `base`, `small`, `medium`), устройство — через `WHISPER_DEVICE` (`cpu` или `cuda`, если настроена поддержка).
+- Без локального сервера заметки живут в профиле браузера. Сохраняй резервную копию из меню **«Файл»**, прежде чем очищать данные сайта. Серверная версия использует `golos.db` и `backups/`.
+- Папку [`scribo/`](scribo/) можно разместить на статическом HTTPS-хостинге. Серверный Whisper при этом не разворачивается.
 
-ONE CLICK WITH WHISPER (more precisely, offline)
-
-  Windows: start.bat Mac: start.command Linux: start.sh
-
-  The script itself will find Python, create an environment, install components, select a free port and open the browser.
-
-  No Python or Internet - the light version will open. Desktop shortcut (Windows): make_shortcut.bat.
-
-  Settings: WHISPER_MODEL=tiny|base|small|medium, WHISPER_DEVICE=cpu|cuda.
-
-
-
-AS A SITE/APP
-
-  Upload the entire folder to any static hosting (GitHub Pages, Netlify) - you’ll get a website that you can
-
-  “Install” as an application on your PC and phone (menu ☰ → More → Install as application).
-
-
-
-DATA SETUP
-
-  langs.json, templates.json, config.json - languages, templates, tips. After editing: python tools/build_data.py
-
-AI: menu → More → “Gemini Key” (aistudio.google.com/apikey) or ANTHROPIC_API_KEY for the server.
-
-Data: with the server - golos.db and backups/, without it - browser memory (make a backup: menu → File).
-
+Исходники интерфейса, сервер и скрипты запуска находятся в [`scribo/`](scribo/).
